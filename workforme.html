@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>WorkforMe - Câștigă bani extra!</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%236366f1'/><stop offset='100%25' stop-color='%238b5cf6'/></linearGradient></defs><circle cx='90' cy='90' r='85' fill='url(%23g)'/><path d='M54 90L78 114L126 66' stroke='white' stroke-width='12' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WorkforMe">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root{--primary:#6366f1;--primary-dark:#4f46e5;--secondary:#8b5cf6;--accent:#f59e0b;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--font-display:'Sora',sans-serif;--font-body:'DM Sans',sans-serif;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 6px -1px rgba(0,0,0,.1);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.1);--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;--radius-full:9999px}
+    *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:var(--font-body);background:var(--gray-50);color:var(--gray-800);line-height:1.6;-webkit-font-smoothing:antialiased}.app{min-height:100vh;display:flex;flex-direction:column}.main-content{flex:1;padding-top:80px}
+    .navigation{position:fixed;top:0;left:0;right:0;height:80px;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--gray-200);z-index:1000}.nav-container{max-width:1400px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:12px;cursor:pointer}.logo-icon{width:40px;height:40px}.logo-icon svg{width:100%;height:100%}.logo-text{font-family:var(--font-display);font-size:1.5rem;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.nav-links{display:flex;align-items:center;gap:8px}.nav-link{display:flex;align-items:center;gap:8px;padding:10px 16px;border:none;background:0 0;color:var(--gray-600);font-family:var(--font-body);font-size:.95rem;font-weight:500;border-radius:var(--radius-md);cursor:pointer;transition:all .2s}.nav-link:hover{background:var(--gray-100);color:var(--gray-800)}.nav-link.active{background:var(--primary);color:#fff}.notification-btn{position:relative}.notification-badge{position:absolute;top:4px;right:8px;min-width:18px;height:18px;background:var(--danger);color:#fff;font-size:.7rem;font-weight:600;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center}.nav-actions{display:flex;align-items:center;gap:12px}.profile-btn{display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--gray-100);border:none;border-radius:var(--radius-full);cursor:pointer;transition:all .2s}.profile-btn:hover{background:var(--gray-200)}.profile-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover}.profile-name{font-weight:600;color:var(--gray-700)}.profile-points{font-size:.85rem;color:var(--accent);font-weight:600}.auth-btn{padding:10px 24px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border:none;border-radius:var(--radius-full);font-family:var(--font-body);font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s}.auth-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(99,102,241,.4)}.mobile-menu-btn{display:none;flex-direction:column;gap:5px;padding:8px;background:0 0;border:none;cursor:pointer}.mobile-menu-btn span{width:24px;height:2px;background:var(--gray-600);border-radius:2px}
+    .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border:none;border-radius:var(--radius-full);font-family:var(--font-body);font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(99,102,241,.4)}.btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}.btn-primary.large{padding:18px 36px;font-size:1.1rem}.btn-primary.small{padding:10px 20px;font-size:.9rem}.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;background:#fff;color:var(--gray-700);border:2px solid var(--gray-200);border-radius:var(--radius-full);font-family:var(--font-body);font-size:1rem;font-weight:600;cursor:pointer;transition:all .2s}.btn-secondary:hover{border-color:var(--primary);color:var(--primary)}.btn-secondary.small{padding:10px 20px;font-size:.9rem}.btn-danger{padding:14px 28px;background:var(--danger);color:#fff;border:none;border-radius:var(--radius-full);font-family:var(--font-body);font-size:1rem;font-weight:600;cursor:pointer}.btn-success{padding:14px 28px;background:var(--success);color:#fff;border:none;border-radius:var(--radius-full);font-family:var(--font-body);font-size:1rem;font-weight:600;cursor:pointer}
+    .hero{position:relative;min-height:calc(100vh - 80px);display:flex;align-items:center;padding:60px 24px;overflow:hidden}.hero-bg{position:absolute;inset:0;overflow:hidden}.hero-shape{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;animation:pulse 8s ease-in-out infinite}.hero-shape.shape-1{width:600px;height:600px;background:linear-gradient(135deg,var(--primary),var(--secondary));top:-200px;right:-100px}.hero-shape.shape-2{width:400px;height:400px;background:var(--accent);bottom:-100px;left:-100px;opacity:.3;animation-delay:2s}.hero-shape.shape-3{width:300px;height:300px;background:var(--success);top:50%;left:30%;opacity:.2;animation-delay:4s}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}.hero-content{position:relative;z-index:1;max-width:600px}.hero h1{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.1;color:var(--gray-900);margin-bottom:24px}.hero h1 .highlight{background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero-subtitle{font-size:1.25rem;color:var(--gray-600);margin-bottom:40px;max-width:500px}.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:60px}.hero-stats{display:flex;gap:48px}.stat{display:flex;flex-direction:column}.stat-number{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--gray-900)}.stat-label{font-size:.9rem;color:var(--gray-500)}.hero-visual{position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:1}.floating-cards{display:flex;flex-direction:column;gap:16px}.floating-card{display:flex;align-items:center;gap:12px;padding:16px 24px;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);animation:float 6s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}.fc-category{font-size:1.5rem}.fc-title{font-weight:500;color:var(--gray-700)}.fc-price{font-weight:700;color:var(--success);margin-left:auto}
+    .section-header{text-align:center;margin-bottom:48px}.section-header h2{font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--gray-900);margin-bottom:12px}.section-header p{font-size:1.1rem;color:var(--gray-500)}.categories-section{padding:80px 24px;max-width:1400px;margin:0 auto}.categories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}.category-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 24px;background:#fff;border-radius:var(--radius-lg);border:2px solid var(--gray-100);cursor:pointer;transition:all .3s}.category-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}.category-icon{font-size:2.5rem}.category-name{font-weight:600;color:var(--gray-700)}.category-count{font-size:.85rem;color:var(--gray-400)}.how-it-works{padding:80px 24px;background:linear-gradient(180deg,#fff,var(--gray-50))}.steps-container{display:flex;justify-content:center;gap:40px;max-width:1000px;margin:0 auto;flex-wrap:wrap}.step-card{flex:1;min-width:280px;max-width:300px;padding:40px 32px;background:#fff;border-radius:var(--radius-xl);text-align:center;box-shadow:var(--shadow-lg);position:relative}.step-number{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:32px;height:32px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center}.step-icon{font-size:3rem;margin-bottom:20px}.step-card h3{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--gray-800);margin-bottom:12px}.step-card p{color:var(--gray-500)}.featured-jobs{padding:80px 24px;max-width:1400px;margin:0 auto}.featured-jobs .section-header{display:flex;justify-content:space-between;align-items:center;text-align:left}.see-all-btn{background:0 0;border:none;color:var(--primary);font-weight:600;cursor:pointer}.jobs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}.cta-section{padding:100px 24px;background:linear-gradient(135deg,var(--primary),var(--secondary))}.cta-content{max-width:600px;margin:0 auto;text-align:center;color:#fff}.cta-content h2{font-family:var(--font-display);font-size:2.5rem;font-weight:700;margin-bottom:16px}.cta-content p{font-size:1.1rem;opacity:.9;margin-bottom:32px}.cta-content .btn-primary{background:#fff;color:var(--primary)}
+    .job-card{background:#fff;border-radius:var(--radius-lg);padding:24px;cursor:pointer;transition:all .3s;border:1px solid var(--gray-100);position:relative}.job-card:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:var(--shadow-lg)}.job-card.urgent{border-color:var(--warning);background:linear-gradient(135deg,#fff,#fffbeb)}.urgent-badge{position:absolute;top:-8px;right:16px;padding:4px 12px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;font-size:.75rem;font-weight:600;border-radius:var(--radius-full);animation:urgentPulse 2s infinite}@keyframes urgentPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.4)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}.urgent-badge.large{position:static;display:inline-block;margin-bottom:12px}.job-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.category-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--radius-full);font-size:.8rem;font-weight:600}.category-badge.large{padding:8px 16px;font-size:.9rem}.time-ago{font-size:.85rem;color:var(--gray-400)}.job-title{font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--gray-800);margin-bottom:8px;line-height:1.4}.job-description{font-size:.9rem;color:var(--gray-500);margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.job-meta{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap}.meta-item{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--gray-500)}.job-card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--gray-100)}.job-price{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--success)}.job-creator{display:flex;align-items:center;gap:10px}.job-creator img{width:36px;height:36px;border-radius:50%;object-fit:cover}.creator-info{display:flex;flex-direction:column}.creator-name{font-size:.85rem;font-weight:500;color:var(--gray-700)}.applicants-count{margin-top:12px;padding:8px 12px;background:var(--gray-100);border-radius:var(--radius-md);font-size:.85rem;color:var(--gray-600);text-align:center}.star-rating{display:flex;align-items:center;gap:2px}.rating-number{margin-left:6px;font-size:.85rem;font-weight:600;color:var(--gray-600)}
+    .jobs-page{padding:40px 24px 80px;max-width:1400px;margin:0 auto}.jobs-header{margin-bottom:32px}.jobs-header h1{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--gray-900);margin-bottom:8px}.jobs-header p{color:var(--gray-500)}.search-section{margin-bottom:24px}.search-bar{display:flex;align-items:center;gap:12px;padding:12px 20px;background:#fff;border:2px solid var(--gray-200);border-radius:var(--radius-full);transition:all .2s}.search-bar:focus-within{border-color:var(--primary);box-shadow:0 0 0 4px rgba(99,102,241,.1)}.search-icon{font-size:1.2rem;color:var(--gray-400)}.search-bar input{flex:1;border:none;outline:none;font-family:var(--font-body);font-size:1rem;color:var(--gray-700);background:0 0}.search-bar input::placeholder{color:var(--gray-400)}.categories-filter{display:flex;gap:10px;padding-bottom:16px;margin-bottom:24px;overflow-x:auto;-webkit-overflow-scrolling:touch}.categories-filter::-webkit-scrollbar{display:none}.category-btn{display:flex;align-items:center;gap:6px;padding:10px 18px;background:#fff;border:2px solid var(--gray-200);border-radius:var(--radius-full);font-family:var(--font-body);font-size:.9rem;font-weight:500;color:var(--gray-600);cursor:pointer;white-space:nowrap;transition:all .2s}.category-btn:hover{border-color:var(--primary);color:var(--primary)}.category-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}.results-header{margin-bottom:20px;font-size:.9rem;color:var(--gray-500)}.no-results{text-align:center;padding:60px 20px}.no-results-icon{font-size:3rem;margin-bottom:16px;display:block}.no-results h3{font-family:var(--font-display);font-size:1.25rem;color:var(--gray-700);margin-bottom:8px}
+    .job-detail-page{padding:40px 24px 80px;max-width:1200px;margin:0 auto}.back-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-full);font-family:var(--font-body);font-size:.9rem;color:var(--gray-600);cursor:pointer;margin-bottom:24px;transition:all .2s}.back-btn:hover{border-color:var(--primary);color:var(--primary)}.job-detail-container{display:grid;grid-template-columns:1fr 380px;gap:32px}.job-detail-main{background:#fff;border-radius:var(--radius-xl);padding:32px}.job-detail-header{margin-bottom:32px}.job-detail-header h1{font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--gray-900);margin-bottom:16px}.job-meta-row{display:flex;flex-wrap:wrap;gap:20px}.job-meta-row span{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--gray-500)}.job-detail-section{margin-bottom:32px}.job-detail-section h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--gray-800);margin-bottom:16px}.job-detail-section p{color:var(--gray-600);line-height:1.8}.details-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.detail-item{padding:16px;background:var(--gray-50);border-radius:var(--radius-md)}.detail-label{font-size:.85rem;color:var(--gray-500);display:block;margin-bottom:4px}.detail-value{font-weight:600;color:var(--gray-800)}.detail-value.status-open{color:var(--success)}.job-detail-sidebar{display:flex;flex-direction:column;gap:20px}.price-card{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:28px;border-radius:var(--radius-xl);text-align:center}.price-label{font-size:.9rem;opacity:.8;display:block;margin-bottom:8px}.price-amount{font-family:var(--font-display);font-size:2.5rem;font-weight:700;display:block;margin-bottom:8px}.price-note{font-size:.85rem;opacity:.8}.creator-card{background:#fff;padding:24px;border-radius:var(--radius-xl);border:1px solid var(--gray-200)}.creator-card h4{font-size:.85rem;color:var(--gray-500);margin-bottom:16px}.creator-profile{display:flex;gap:16px}.creator-profile img{width:56px;height:56px;border-radius:50%;object-fit:cover}.creator-profile .creator-name{font-size:1rem;font-weight:600;color:var(--gray-800);margin-bottom:4px;display:block}.review-count{font-size:.85rem;color:var(--gray-400)}.apply-section{background:#fff;padding:24px;border-radius:var(--radius-xl);border:1px solid var(--gray-200)}.apply-section textarea{width:100%;padding:16px;border:1px solid var(--gray-200);border-radius:var(--radius-md);font-family:var(--font-body);font-size:.95rem;resize:none;margin-bottom:16px;transition:border-color .2s}.apply-section textarea:focus{outline:none;border-color:var(--primary)}.apply-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border:none;border-radius:var(--radius-md);font-family:var(--font-body);font-size:1rem;font-weight:600;cursor:pointer;transition:all .2s}.apply-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(99,102,241,.4)}.already-applied{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;background:var(--success);color:#fff;border-radius:var(--radius-md);font-weight:600}.safety-note{display:flex;gap:12px;padding:16px;background:var(--gray-50);border-radius:var(--radius-lg)}.safety-note span{font-size:1.5rem}.safety-note p{font-size:.85rem;color:var(--gray-500);line-height:1.5}
+    .create-job-page{padding:40px 24px 80px;max-width:800px;margin:0 auto}.create-job-container{background:#fff;border-radius:var(--radius-xl);padding:40px}.create-job-header{text-align:center;margin-bottom:40px}.create-job-header h1{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--gray-900);margin-bottom:8px}.create-job-header p{color:var(--gray-500)}.progress-bar{display:flex;justify-content:center;gap:60px;margin-bottom:48px}.progress-step{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}.progress-step::after{content:'';position:absolute;top:16px;left:calc(100% + 10px);width:40px;height:2px;background:var(--gray-200)}.progress-step:last-child::after{display:none}.step-dot{width:32px;height:32px;background:var(--gray-200);color:var(--gray-500);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem;transition:all .3s}.progress-step.active .step-dot{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff}.progress-step span{font-size:.85rem;color:var(--gray-400)}.progress-step.active span{color:var(--primary);font-weight:500}.form-group{margin-bottom:24px}.form-group label{display:block;font-weight:500;color:var(--gray-700);margin-bottom:8px}.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 18px;border:2px solid var(--gray-200);border-radius:var(--radius-md);font-family:var(--font-body);font-size:1rem;transition:border-color .2s}.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary)}.form-group input::placeholder,.form-group textarea::placeholder{color:var(--gray-400)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}.duration-input{display:flex;gap:12px}.duration-input input{flex:2}.duration-input select{flex:1}.category-selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.category-option{padding:16px;background:#fff;border:2px solid var(--gray-200);border-radius:var(--radius-md);font-family:var(--font-body);font-size:.9rem;font-weight:500;color:var(--gray-600);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;transition:all .2s}.category-option span{font-size:1.5rem}.category-option:hover{border-color:var(--primary)}.category-option.selected{border-color:var(--primary);background:rgba(99,102,241,.05)}.checkbox-label{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:500;color:var(--gray-600)}.checkbox-label input[type=checkbox]{width:20px;height:20px;accent-color:var(--primary)}.checkbox-label.urgent{color:var(--warning)}.form-actions{display:flex;justify-content:space-between;gap:16px;margin-top:32px}.job-preview{background:var(--gray-50);padding:24px;border-radius:var(--radius-lg);margin-bottom:24px}.job-preview h3{font-family:var(--font-display);font-size:1rem;color:var(--gray-500);margin-bottom:16px}.preview-card{background:#fff;padding:24px;border-radius:var(--radius-md);position:relative}.preview-category{font-size:.85rem;color:var(--primary);font-weight:500;margin-bottom:8px}.preview-card h4{font-family:var(--font-display);font-size:1.15rem;color:var(--gray-800);margin-bottom:8px}.preview-card>p{font-size:.9rem;color:var(--gray-500);margin-bottom:16px;line-height:1.6}.preview-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--gray-500)}.preview-price{font-weight:700;color:var(--success)!important;margin-left:auto}.fee-breakdown{background:#fff;padding:20px;border-radius:var(--radius-md);margin-top:20px}.fee-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--gray-100);font-size:.95rem;color:var(--gray-600)}.fee-row:last-child{border-bottom:none}.fee-row.total{font-weight:700;color:var(--gray-800);font-size:1.1rem}
+    .dashboard-page{padding:40px 24px 80px;max-width:1200px;margin:0 auto}.dashboard-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;flex-wrap:wrap;gap:16px}.welcome-section{display:flex;align-items:center;gap:20px}.dashboard-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--primary)}.welcome-section h1{font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--gray-900);margin-bottom:4px}.welcome-section p{color:var(--gray-500)}.premium-badge{padding:10px 20px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff;font-weight:600;border-radius:var(--radius-full)}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:32px}.stat-card{background:#fff;padding:24px;border-radius:var(--radius-lg);display:flex;align-items:center;gap:16px;border:1px solid var(--gray-100);transition:all .2s}.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}.stat-icon{font-size:2rem}.stat-content{display:flex;flex-direction:column}.stat-card .stat-value{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--gray-800)}.stat-card .stat-label{font-size:.85rem;color:var(--gray-500)}.dashboard-tabs{display:flex;gap:8px;padding-bottom:20px;border-bottom:1px solid var(--gray-200);margin-bottom:24px;overflow-x:auto}.dashboard-tabs button{padding:12px 20px;background:0 0;border:none;border-radius:var(--radius-md);font-family:var(--font-body);font-size:.95rem;font-weight:500;color:var(--gray-500);cursor:pointer;white-space:nowrap;transition:all .2s}.dashboard-tabs button:hover{background:var(--gray-100);color:var(--gray-700)}.dashboard-tabs button.active{background:var(--primary);color:#fff}.dashboard-content{background:#fff;border-radius:var(--radius-xl);padding:32px}.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}.overview-section h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--gray-800);margin-bottom:20px}.activity-list{display:flex;flex-direction:column;gap:12px}.activity-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--gray-50);border-radius:var(--radius-md)}.activity-icon{font-size:1.25rem}.activity-content{flex:1}.activity-title{font-weight:500;color:var(--gray-700);font-size:.9rem;display:block}.activity-time{font-size:.8rem;color:var(--gray-400)}.rating-overview{text-align:center;padding:32px;background:var(--gray-50);border-radius:var(--radius-lg)}.big-rating .rating-number{font-family:var(--font-display);font-size:4rem;font-weight:700;color:var(--gray-800);display:block;margin-bottom:8px}.big-rating .review-count{color:var(--gray-500);margin-top:8px;display:block}.my-jobs-section .section-header,.applications-section h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.jobs-list{display:flex;flex-direction:column;gap:12px}.job-list-item{display:flex;justify-content:space-between;align-items:center;padding:20px;background:var(--gray-50);border-radius:var(--radius-md);transition:all .2s}.job-list-item:hover{background:var(--gray-100)}.job-list-main h4{font-weight:600;color:var(--gray-800);margin-bottom:6px}.job-list-meta{display:flex;gap:8px;font-size:.85rem;color:var(--gray-500);flex-wrap:wrap}.status-badge{padding:4px 10px;border-radius:var(--radius-full);font-size:.75rem;font-weight:600}.status-badge.open{background:var(--success);color:#fff}.status-badge.pending{background:var(--warning);color:#fff}.status-badge.completed{background:var(--primary);color:#fff}.empty-state{text-align:center;padding:48px 20px}.empty-state span{font-size:3rem;display:block;margin-bottom:16px}.empty-state h4{font-family:var(--font-display);font-size:1.25rem;color:var(--gray-700);margin-bottom:8px}.empty-state p{color:var(--gray-500);margin-bottom:20px}
+    .earnings-section{display:flex;flex-direction:column;gap:24px}.earnings-overview{display:grid;grid-template-columns:300px 1fr;gap:32px}.earnings-card{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:32px;border-radius:var(--radius-xl);text-align:center}.earnings-card h4{font-size:.9rem;opacity:.8;margin-bottom:8px}.earnings-amount{font-family:var(--font-display);font-size:2.5rem;font-weight:700;display:block;margin-bottom:24px}.earnings-card .btn-primary{background:#fff;color:var(--primary)}.earnings-history h4{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--gray-800);margin-bottom:16px}.transaction-list{display:flex;flex-direction:column;gap:12px}.transaction-item{display:flex;align-items:center;gap:16px;padding:16px;background:var(--gray-50);border-radius:var(--radius-md)}.transaction-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem}.transaction-icon.income{background:var(--success);color:#fff}.transaction-icon.withdraw{background:var(--primary);color:#fff}.transaction-details{flex:1}.transaction-title{font-weight:500;color:var(--gray-700);font-size:.9rem;display:block}.transaction-date{font-size:.8rem;color:var(--gray-400)}.transaction-amount{font-weight:700}.transaction-amount.income{color:var(--success)}.transaction-amount.withdraw{color:var(--primary)}
+    .profile-page{padding:40px 24px 80px;max-width:900px;margin:0 auto}.profile-container{background:#fff;border-radius:var(--radius-xl);overflow:hidden}.profile-header{display:flex;align-items:center;gap:24px;padding:40px;background:linear-gradient(135deg,var(--gray-50),#fff);border-bottom:1px solid var(--gray-100)}.profile-avatar-section{position:relative}.profile-avatar-large{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:var(--shadow-lg)}.profile-info{flex:1}.profile-info h1{font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--gray-900);margin-bottom:8px}.profile-badges{display:flex;gap:8px;margin-bottom:12px}.badge{padding:4px 12px;border-radius:var(--radius-full);font-size:.8rem;font-weight:600}.badge.premium{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff}.badge.verified{background:var(--success);color:#fff}.profile-rating{display:flex;align-items:center;gap:8px;color:var(--gray-500);font-size:.9rem}.profile-actions{display:flex;gap:12px}.profile-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--gray-100)}.profile-stat{display:flex;flex-direction:column;align-items:center;padding:24px;background:#fff}.profile-stat .stat-value{font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--gray-800)}.profile-stat .stat-label{font-size:.85rem;color:var(--gray-500);text-align:center}.profile-sections{padding:32px;display:flex;flex-direction:column;gap:32px}.profile-section{padding:24px;background:var(--gray-50);border-radius:var(--radius-lg)}.profile-section h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--gray-800);margin-bottom:20px}.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.info-item{display:flex;flex-direction:column;gap:4px}.info-label{font-size:.85rem;color:var(--gray-500)}.info-value{font-weight:500;color:var(--gray-700)}.profile-actions-bottom{padding:24px 32px;border-top:1px solid var(--gray-100);display:flex;justify-content:flex-end}
+    .notifications-page{padding:40px 24px 80px;max-width:800px;margin:0 auto}.notifications-header{margin-bottom:32px}.notifications-header h1{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--gray-900)}.notifications-list{display:flex;flex-direction:column;gap:12px}.notification-item{display:flex;align-items:center;gap:16px;padding:20px;background:#fff;border-radius:var(--radius-lg);cursor:pointer;border:1px solid var(--gray-100);position:relative;transition:all .2s}.notification-item:hover{border-color:var(--primary);transform:translateX(4px)}.notification-item.read{opacity:.6}.notification-icon{font-size:1.5rem}.notification-content{flex:1}.notification-content h4{font-weight:600;color:var(--gray-800);margin-bottom:4px}.notification-content p{font-size:.9rem;color:var(--gray-500);margin-bottom:4px}.notification-time{font-size:.8rem;color:var(--gray-400)}.unread-dot{width:10px;height:10px;background:var(--primary);border-radius:50%}
+    .chat-page{padding:40px 24px 80px;max-width:1000px;margin:0 auto}.chat-container{display:grid;grid-template-columns:300px 1fr;gap:24px;height:calc(100vh - 200px);min-height:500px}.chat-sidebar{background:#fff;border-radius:var(--radius-xl);padding:24px;overflow-y:auto}.chat-sidebar h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--gray-800);margin-bottom:20px}.chat-list{display:flex;flex-direction:column;gap:8px}.chat-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius-md);cursor:pointer;transition:all .2s}.chat-item:hover,.chat-item.active{background:var(--gray-100)}.chat-item.active{background:rgba(99,102,241,.1)}.chat-item img{width:48px;height:48px;border-radius:50%;object-fit:cover}.chat-item-info{flex:1;min-width:0}.chat-item-name{font-weight:600;color:var(--gray-800);font-size:.9rem}.chat-item-preview{font-size:.8rem;color:var(--gray-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-item-time{font-size:.75rem;color:var(--gray-400)}.chat-item-badge{width:20px;height:20px;background:var(--primary);color:#fff;font-size:.7rem;font-weight:600;border-radius:50%;display:flex;align-items:center;justify-content:center}.chat-main{background:#fff;border-radius:var(--radius-xl);display:flex;flex-direction:column;overflow:hidden}.chat-header{display:flex;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--gray-100)}.chat-header img{width:48px;height:48px;border-radius:50%;object-fit:cover}.chat-header-info h4{font-weight:600;color:var(--gray-800)}.chat-header-info span{font-size:.85rem;color:var(--success)}.chat-messages{flex:1;padding:24px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}.message{max-width:70%;padding:12px 16px;border-radius:var(--radius-lg);font-size:.95rem;line-height:1.5}.message.sent{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;margin-left:auto;border-bottom-right-radius:4px}.message.received{background:var(--gray-100);color:var(--gray-800);border-bottom-left-radius:4px}.message-time{font-size:.75rem;opacity:.7;margin-top:4px}.chat-input{display:flex;gap:12px;padding:20px 24px;border-top:1px solid var(--gray-100)}.chat-input input{flex:1;padding:14px 20px;border:2px solid var(--gray-200);border-radius:var(--radius-full);font-family:var(--font-body);font-size:1rem}.chat-input input:focus{outline:none;border-color:var(--primary)}.chat-input button{padding:14px 24px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border:none;border-radius:var(--radius-full);font-weight:600;cursor:pointer}
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:2000;padding:20px}.auth-modal,.withdraw-modal{width:100%;max-width:440px;background:#fff;border-radius:var(--radius-xl);padding:40px;position:relative}.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;background:var(--gray-100);border:none;border-radius:50%;font-size:1.25rem;color:var(--gray-500);cursor:pointer;transition:all .2s}.modal-close:hover{background:var(--gray-200)}.auth-header{text-align:center;margin-bottom:32px}.auth-header h2{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--gray-900);margin-bottom:8px}.auth-header p{color:var(--gray-500)}.auth-tabs{display:flex;gap:8px;margin-bottom:24px}.auth-tabs button{flex:1;padding:12px;background:var(--gray-100);border:none;border-radius:var(--radius-md);font-family:var(--font-body);font-size:.95rem;font-weight:500;color:var(--gray-500);cursor:pointer;transition:all .2s}.auth-tabs button.active{background:var(--primary);color:#fff}.auth-form .form-group{margin-bottom:20px}.submit-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border:none;border-radius:var(--radius-md);font-family:var(--font-body);font-size:1rem;font-weight:600;cursor:pointer;transition:all .2s}.submit-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(99,102,241,.4)}.submit-btn:disabled{opacity:.7;cursor:not-allowed;transform:none}.auth-divider{display:flex;align-items:center;gap:16px;margin:24px 0}.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--gray-200)}.auth-divider span{font-size:.85rem;color:var(--gray-400)}.social-auth{display:flex;gap:12px}.social-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:#fff;border:2px solid var(--gray-200);border-radius:var(--radius-md);font-family:var(--font-body);font-size:.9rem;font-weight:500;color:var(--gray-600);cursor:pointer;transition:all .2s}.social-btn:hover{border-color:var(--gray-300);background:var(--gray-50)}
+    .footer{background:var(--gray-900);color:#fff;padding:60px 24px 24px}.footer-container{max-width:1200px;margin:0 auto}.footer-main{display:grid;grid-template-columns:1fr 2fr;gap:60px;margin-bottom:40px}.footer-brand{max-width:300px}.footer-brand .logo{margin-bottom:16px}.footer-brand .logo-text{color:#fff;-webkit-text-fill-color:#fff}.footer-brand p{color:var(--gray-400)}.footer-links{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.footer-column h4{font-family:var(--font-display);font-size:.95rem;font-weight:600;margin-bottom:20px;color:#fff}.footer-column a{display:block;color:var(--gray-400);text-decoration:none;padding:6px 0;font-size:.9rem;transition:color .2s}.footer-column a:hover{color:#fff}.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--gray-800)}.footer-bottom p{color:var(--gray-500);font-size:.9rem}.social-links{display:flex;gap:16px}.social-links a{font-size:1.25rem;transition:transform .2s}.social-links a:hover{transform:scale(1.1)}
+    .loader{width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}.loading-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;color:var(--gray-500)}.toast{position:fixed;bottom:24px;right:24px;padding:16px 24px;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);display:flex;align-items:center;gap:12px;animation:slideIn .3s ease;z-index:3000}.toast.success{border-left:4px solid var(--success)}.toast.error{border-left:4px solid var(--danger)}.toast-icon{font-size:1.25rem}.toast-message{font-weight:500;color:var(--gray-700)}@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+    @media (max-width:1024px){.hero-visual{display:none}.hero-content{max-width:100%;text-align:center}.hero-stats{justify-content:center}.job-detail-container{grid-template-columns:1fr}.overview-grid,.earnings-overview{grid-template-columns:1fr}.chat-container{grid-template-columns:1fr}.chat-sidebar{display:none}.footer-main{grid-template-columns:1fr;gap:40px}}
+    @media (max-width:768px){.nav-links{position:fixed;top:80px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;border-bottom:1px solid var(--gray-200);transform:translateY(-100%);opacity:0;pointer-events:none;transition:all .3s}.nav-links.open{transform:translateY(0);opacity:1;pointer-events:all}.mobile-menu-btn{display:flex}.hero{min-height:auto;padding:40px 20px 60px}.hero h1{font-size:2rem}.hero-stats{flex-direction:column;gap:20px}.steps-container{flex-direction:column;align-items:center}.jobs-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.profile-header{flex-direction:column;text-align:center}.profile-stats{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}.footer-links{grid-template-columns:1fr;gap:24px}.footer-bottom{flex-direction:column;gap:16px;text-align:center}}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, createContext, useContext, useRef } = React;
+
+    // Context
+    const AppContext = createContext();
+    const useApp = () => useContext(AppContext);
+
+    // Initial Data
+    const initialJobs = [
+      { id: 1, title: "Mutare mobilă apartament 2 camere", category: "Transport", description: "Am nevoie de 2 persoane pentru a muta mobila dintr-un apartament cu 2 camere. Distanța este de aproximativ 5km în București. Include canapea, dulap, pat dublu și mese.", price: 300, currency: "RON", duration: "4-5 ore", location: "București, Sector 3", createdBy: { id: 2, name: "Maria Ionescu", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Maria", rating: 4.8, reviewCount: 23 }, createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000), applicants: [], status: "open", urgent: true },
+      { id: 2, title: "Babysitter pentru weekend", category: "Babysitting", description: "Caut o persoană de încredere pentru a avea grijă de fetița mea de 5 ani sâmbătă și duminică. Include joacă, mâncare și somn.", price: 400, currency: "RON", duration: "2 zile", location: "Cluj-Napoca", createdBy: { id: 3, name: "Andrei Popa", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Andrei", rating: 4.9, reviewCount: 45 }, createdAt: new Date(Date.now() - 5 * 60 * 60 * 1000), applicants: [], status: "open", urgent: false },
+      { id: 3, title: "Dezvoltare landing page", category: "IT", description: "Am nevoie de un landing page simplu pentru afacerea mea. Design modern, responsive, cu formular de contact și integrare Google Analytics.", price: 1500, currency: "RON", duration: "1 săptămână", location: "Remote", createdBy: { id: 4, name: "Elena Dumitrescu", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Elena", rating: 4.7, reviewCount: 12 }, createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000), applicants: [], status: "open", urgent: false },
+      { id: 4, title: "Curățenie generală apartament", category: "Curățenie", description: "Curățenie generală pentru apartament 3 camere. Include geamuri, mobilier, podele, baie și bucătărie. Produse de curățenie asigurate.", price: 250, currency: "RON", duration: "5-6 ore", location: "Timișoara", createdBy: { id: 5, name: "Ion Vasilescu", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ion", rating: 4.5, reviewCount: 8 }, createdAt: new Date(Date.now() - 3 * 60 * 60 * 1000), applicants: [], status: "open", urgent: true },
+      { id: 5, title: "Instalare aer condiționat", category: "Meseriași", description: "Montaj unitate de aer condiționat într-un apartament la etajul 4. Unitatea este deja achiziționată, am nevoie doar de montaj.", price: 350, currency: "RON", duration: "3-4 ore", location: "Iași", createdBy: { id: 6, name: "Cristina Marin", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Cristina", rating: 4.6, reviewCount: 31 }, createdAt: new Date(Date.now() - 8 * 60 * 60 * 1000), applicants: [], status: "open", urgent: false },
+      { id: 6, title: "Ghid turistic pentru o zi", category: "Turism", description: "Caut un ghid local pentru a arăta orașul unor prieteni din străinătate. Prefer cineva care cunoaște istorie și locuri ascunse.", price: 500, currency: "RON", duration: "8 ore", location: "Brașov", createdBy: { id: 7, name: "Alexandru Nistor", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex", rating: 5.0, reviewCount: 67 }, createdAt: new Date(Date.now() - 12 * 60 * 60 * 1000), applicants: [], status: "open", urgent: false },
+      { id: 7, title: "Traducere document juridic EN-RO", category: "Remote", description: "Am nevoie de traducerea unui contract de 15 pagini din engleză în română. Experiență în terminologie juridică necesară.", price: 600, currency: "RON", duration: "3 zile", location: "Remote", createdBy: { id: 8, name: "Diana Stoica", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Diana", rating: 4.9, reviewCount: 89 }, createdAt: new Date(Date.now() - 6 * 60 * 60 * 1000), applicants: [], status: "open", urgent: true },
+      { id: 8, title: "Fotograf pentru eveniment privat", category: "Altele", description: "Caut fotograf pentru o petrecere aniversară. Aproximativ 50 de invitați, 4 ore de fotografiat + editare.", price: 800, currency: "RON", duration: "4 ore + editare", location: "București, Sector 1", createdBy: { id: 9, name: "Mihai Constantinescu", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Mihai", rating: 4.4, reviewCount: 15 }, createdAt: new Date(Date.now() - 18 * 60 * 60 * 1000), applicants: [], status: "open", urgent: false }
+    ];
+
+    const categories = [
+      { id: "all", name: "Toate", icon: "🏠", color: "#6366f1" },
+      { id: "IT", name: "IT & Tech", icon: "💻", color: "#3b82f6" },
+      { id: "Babysitting", name: "Babysitting", icon: "👶", color: "#ec4899" },
+      { id: "Curățenie", name: "Curățenie", icon: "🧹", color: "#10b981" },
+      { id: "Transport", name: "Transport", icon: "🚚", color: "#f59e0b" },
+      { id: "Meseriași", name: "Meseriași", icon: "🔧", color: "#8b5cf6" },
+      { id: "Turism", name: "Turism", icon: "🗺️", color: "#06b6d4" },
+      { id: "Remote", name: "Remote", icon: "🏡", color: "#84cc16" },
+      { id: "Altele", name: "Altele", icon: "📦", color: "#a855f7" }
+    ];
+
+    // Utilities
+    const formatTimeAgo = (date) => {
+      const seconds = Math.floor((new Date() - date) / 1000);
+      if (seconds < 60) return "acum";
+      const minutes = Math.floor(seconds / 60);
+      if (minutes < 60) return `${minutes} min`;
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return `${hours} ore`;
+      return `${Math.floor(hours / 24)} zile`;
+    };
+
+    const formatCurrency = (amount) => new Intl.NumberFormat('ro-RO').format(amount) + ' RON';
+
+    // Star Rating
+    const StarRating = ({ rating, size = 16, showNumber = true }) => (
+      <div className="star-rating">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <svg key={star} width={size} height={size} viewBox="0 0 24 24" fill={star <= rating ? "#fbbf24" : "none"} stroke={star <= rating ? "#fbbf24" : "#d1d5db"} strokeWidth="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        ))}
+        {showNumber && <span className="rating-number">{rating.toFixed(1)}</span>}
+      </div>
+    );
+
+    // Toast Component
+    const Toast = ({ message, type, onClose }) => {
+      useEffect(() => { const timer = setTimeout(onClose, 3000); return () => clearTimeout(timer); }, [onClose]);
+      return (
+        <div className={`toast ${type}`}>
+          <span className="toast-icon">{type === 'success' ? '✅' : '❌'}</span>
+          <span className="toast-message">{message}</span>
+        </div>
+      );
+    };
+
+    // Navigation
+    const Navigation = ({ currentPage, setCurrentPage, user, setShowAuthModal }) => {
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const { notifications } = useApp();
+      const unreadCount = notifications.filter(n => !n.read).length;
+
+      return (
+        <nav className="navigation">
+          <div className="nav-container">
+            <div className="logo" onClick={() => setCurrentPage('home')}>
+              <div className="logo-icon">
+                <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="url(#logoGradient)" /><path d="M12 20L18 26L28 14" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><defs><linearGradient id="logoGradient" x1="0" y1="0" x2="40" y2="40"><stop stopColor="#6366f1"/><stop offset="1" stopColor="#8b5cf6"/></linearGradient></defs></svg>
+              </div>
+              <span className="logo-text">WorkforMe</span>
+            </div>
+            <div className={`nav-links ${mobileMenuOpen ? 'open' : ''}`}>
+              <button className={`nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={() => { setCurrentPage('home'); setMobileMenuOpen(false); }}><span className="nav-icon">🏠</span>Acasă</button>
+              <button className={`nav-link ${currentPage === 'jobs' ? 'active' : ''}`} onClick={() => { setCurrentPage('jobs'); setMobileMenuOpen(false); }}><span className="nav-icon">💼</span>Joburi</button>
+              {user && (
+                <>
+                  <button className={`nav-link ${currentPage === 'create' ? 'active' : ''}`} onClick={() => { setCurrentPage('create'); setMobileMenuOpen(false); }}><span className="nav-icon">➕</span>Creează</button>
+                  <button className={`nav-link ${currentPage === 'dashboard' ? 'active' : ''}`} onClick={() => { setCurrentPage('dashboard'); setMobileMenuOpen(false); }}><span className="nav-icon">📊</span>Dashboard</button>
+                  <button className={`nav-link ${currentPage === 'chat' ? 'active' : ''}`} onClick={() => { setCurrentPage('chat'); setMobileMenuOpen(false); }}><span className="nav-icon">💬</span>Mesaje</button>
+                  <button className={`nav-link notification-btn ${currentPage === 'notifications' ? 'active' : ''}`} onClick={() => { setCurrentPage('notifications'); setMobileMenuOpen(false); }}>
+                    <span className="nav-icon">🔔</span>
+                    {unreadCount > 0 && <span className="notification-badge">{unreadCount}</span>}
+                  </button>
+                </>
+              )}
+            </div>
+            <div className="nav-actions">
+              {user ? (
+                <button className="profile-btn" onClick={() => setCurrentPage('profile')}>
+                  <img src={user.avatar} alt={user.name} className="profile-avatar" />
+                  <span className="profile-name">{user.name.split(' ')[0]}</span>
+                  <span className="profile-points">⭐ {user.points}</span>
+                </button>
+              ) : (
+                <button className="auth-btn" onClick={() => setShowAuthModal(true)}>Autentificare</button>
+              )}
+              <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}><span></span><span></span><span></span></button>
+            </div>
+          </div>
+        </nav>
+      );
+    };
+
+    // Auth Modal
+    const AuthModal = ({ isOpen, onClose, onAuth }) => {
+      const [mode, setMode] = useState('login');
+      const [formData, setFormData] = useState({ email: '', password: '', name: '', phone: '' });
+      const [loading, setLoading] = useState(false);
+
+      const handleSubmit = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        const newUser = {
+          id: Date.now(), name: mode === 'register' ? formData.name : 'Alexandru Popescu',
+          email: formData.email, phone: mode === 'register' ? formData.phone : '+40 722 123 456',
+          avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${formData.email}`,
+          rating: 4.8, reviewCount: mode === 'register' ? 0 : 15, points: mode === 'register' ? 100 : 1250,
+          isPremium: false, completedJobs: mode === 'register' ? 0 : 12, createdJobs: mode === 'register' ? 0 : 5,
+          balance: mode === 'register' ? 0 : 850, joinedAt: new Date()
+        };
+        onAuth(newUser);
+        setLoading(false);
+        onClose();
+      };
+
+      if (!isOpen) return null;
+      return (
+        <div className="modal-overlay" onClick={onClose}>
+          <div className="auth-modal" onClick={e => e.stopPropagation()}>
+            <button className="modal-close" onClick={onClose}>×</button>
+            <div className="auth-header">
+              <h2>{mode === 'login' ? 'Bine ai revenit!' : 'Creează cont nou'}</h2>
+              <p>{mode === 'login' ? 'Conectează-te pentru a continua' : 'Începe să câștigi bani extra'}</p>
+            </div>
+            <div className="auth-tabs">
+              <button className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>Autentificare</button>
+              <button className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>Înregistrare</button>
+            </div>
+            <form onSubmit={handleSubmit} className="auth-form">
+              {mode === 'register' && <div className="form-group"><label>Nume complet</label><input type="text" placeholder="Alexandru Popescu" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required /></div>}
+              <div className="form-group"><label>Email</label><input type="email" placeholder="email@exemplu.ro" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} required /></div>
+              {mode === 'register' && <div className="form-group"><label>Telefon</label><input type="tel" placeholder="+40 7XX XXX XXX" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} required /></div>}
+              <div className="form-group"><label>Parolă</label><input type="password" placeholder="••••••••" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} required /></div>
+              <button type="submit" className="submit-btn" disabled={loading}>{loading ? <span className="loader"></span> : (mode === 'login' ? 'Conectare' : 'Creează cont')}</button>
+            </form>
+            <div className="auth-divider"><span>sau</span></div>
+            <div className="social-auth"><button className="social-btn">Google</button><button className="social-btn">Facebook</button></div>
+          </div>
+        </div>
+      );
+    };
+
+    // Withdraw Modal
+    const WithdrawModal = ({ isOpen, onClose, balance, onWithdraw }) => {
+      const [amount, setAmount] = useState('');
+      const [iban, setIban] = useState('');
+      const [loading, setLoading] = useState(false);
+
+      const handleWithdraw = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        onWithdraw(parseInt(amount));
+        setLoading(false);
+        onClose();
+      };
+
+      if (!isOpen) return null;
+      return (
+        <div className="modal-overlay" onClick={onClose}>
+          <div className="withdraw-modal" onClick={e => e.stopPropagation()}>
+            <button className="modal-close" onClick={onClose}>×</button>
+            <div className="auth-header">
+              <h2>Retrage fonduri</h2>
+              <p>Sold disponibil: {formatCurrency(balance)}</p>
+            </div>
+            <form onSubmit={handleWithdraw} className="auth-form">
+              <div className="form-group"><label>Sumă (RON)</label><input type="number" placeholder="100" min="10" max={balance} value={amount} onChange={e => setAmount(e.target.value)} required /></div>
+              <div className="form-group"><label>IBAN</label><input type="text" placeholder="RO49 AAAA 1B31 0075 9384 0000" value={iban} onChange={e => setIban(e.target.value)} required /></div>
+              <button type="submit" className="submit-btn" disabled={loading || !amount || !iban}>{loading ? <span className="loader"></span> : 'Confirmă retragerea'}</button>
+            </form>
+          </div>
+        </div>
+      );
+    };
+
+    // Job Card
+    const JobCard = ({ job, onClick }) => {
+      const category = categories.find(c => c.id === job.category) || categories[8];
+      return (
+        <div className={`job-card ${job.urgent ? 'urgent' : ''}`} onClick={onClick}>
+          {job.urgent && <div className="urgent-badge">🔥 Urgent</div>}
+          <div className="job-card-header">
+            <div className="category-badge" style={{ background: category.color + '20', color: category.color }}><span>{category.icon}</span>{category.name}</div>
+            <span className="time-ago">{formatTimeAgo(job.createdAt)}</span>
+          </div>
+          <h3 className="job-title">{job.title}</h3>
+          <p className="job-description">{job.description}</p>
+          <div className="job-meta">
+            <div className="meta-item"><span className="meta-icon">📍</span>{job.location}</div>
+            <div className="meta-item"><span className="meta-icon">⏱️</span>{job.duration}</div>
+          </div>
+          <div className="job-card-footer">
+            <div className="job-price">{formatCurrency(job.price)}</div>
+            <div className="job-creator">
+              <img src={job.createdBy.avatar} alt={job.createdBy.name} />
+              <div className="creator-info"><span className="creator-name">{job.createdBy.name}</span><StarRating rating={job.createdBy.rating} size={12} /></div>
+            </div>
+          </div>
+          {job.applicants.length > 0 && <div className="applicants-count">{job.applicants.length} aplicanți</div>}
+        </div>
+      );
+    };
+
+    // Home Page
+    const HomePage = ({ setCurrentPage, setShowAuthModal, user }) => {
+      const { jobs } = useApp();
+      const featuredJobs = jobs.slice(0, 3);
+      return (
+        <div className="home-page">
+          <section className="hero">
+            <div className="hero-bg"><div className="hero-shape shape-1"></div><div className="hero-shape shape-2"></div><div className="hero-shape shape-3"></div></div>
+            <div className="hero-content">
+              <h1>Câștigă bani extra<span className="highlight"> când vrei tu</span></h1>
+              <p className="hero-subtitle">Găsește joburi de scurtă durată sau externalizează sarcinile tale. Simplu, rapid și sigur.</p>
+              <div className="hero-actions">
+                <button className="btn-primary" onClick={() => setCurrentPage('jobs')}>Explorează Joburi →</button>
+                {!user && <button className="btn-secondary" onClick={() => setShowAuthModal(true)}>Începe acum</button>}
+              </div>
+              <div className="hero-stats">
+                <div className="stat"><span className="stat-number">10K+</span><span className="stat-label">Utilizatori</span></div>
+                <div className="stat"><span className="stat-number">5K+</span><span className="stat-label">Joburi completate</span></div>
+                <div className="stat"><span className="stat-number">4.8</span><span className="stat-label">Rating mediu</span></div>
+              </div>
+            </div>
+            <div className="hero-visual">
+              <div className="floating-cards">
+                {featuredJobs.map((job, i) => (
+                  <div key={job.id} className="floating-card" style={{ animationDelay: `${i * 0.5}s` }}>
+                    <span className="fc-category">{categories.find(c => c.id === job.category)?.icon}</span>
+                    <span className="fc-title">{job.title.substring(0, 20)}...</span>
+                    <span className="fc-price">{formatCurrency(job.price)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+          <section className="categories-section">
+            <div className="section-header"><h2>Categorii populare</h2><p>Găsește joburi în domeniul tău</p></div>
+            <div className="categories-grid">
+              {categories.slice(1).map(cat => (
+                <div key={cat.id} className="category-card" onClick={() => setCurrentPage('jobs')} style={{ '--category-color': cat.color }}>
+                  <div className="category-icon">{cat.icon}</div>
+                  <span className="category-name">{cat.name}</span>
+                  <span className="category-count">{jobs.filter(j => j.category === cat.id).length} joburi</span>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className="how-it-works">
+            <div className="section-header"><h2>Cum funcționează</h2><p>În doar 3 pași simpli</p></div>
+            <div className="steps-container">
+              {[{ icon: '📝', title: 'Creează sau găsește', desc: 'Postează un job sau caută oportunități' },
+                { icon: '🤝', title: 'Conectează-te', desc: 'Acceptă aplicanți sau aplică la joburi' },
+                { icon: '💰', title: 'Câștigă', desc: 'Finalizează și primește plata instant' }
+              ].map((step, i) => (
+                <div key={i} className="step-card"><div className="step-number">{i + 1}</div><div className="step-icon">{step.icon}</div><h3>{step.title}</h3><p>{step.desc}</p></div>
+              ))}
+            </div>
+          </section>
+          <section className="featured-jobs">
+            <div className="section-header"><h2>Joburi recente</h2><button className="see-all-btn" onClick={() => setCurrentPage('jobs')}>Vezi toate →</button></div>
+            <div className="jobs-grid">{featuredJobs.map(job => <JobCard key={job.id} job={job} onClick={() => setCurrentPage('job-' + job.id)} />)}</div>
+          </section>
+          <section className="cta-section">
+            <div className="cta-content">
+              <h2>Gata să începi?</h2>
+              <p>Alătură-te comunității WorkforMe!</p>
+              <button className="btn-primary large" onClick={() => user ? setCurrentPage('create') : setShowAuthModal(true)}>{user ? 'Creează primul job' : 'Înregistrează-te gratuit'}</button>
+            </div>
+          </section>
+        </div>
+      );
+    };
+
+    // Jobs Page
+    const JobsPage = ({ setCurrentPage, user, setShowAuthModal }) => {
+      const { jobs } = useApp();
+      const [searchTerm, setSearchTerm] = useState('');
+      const [selectedCategory, setSelectedCategory] = useState('all');
+      const filteredJobs = jobs.filter(job => {
+        const matchesSearch = job.title.toLowerCase().includes(searchTerm.toLowerCase()) || job.description.toLowerCase().includes(searchTerm.toLowerCase());
+        const matchesCategory = selectedCategory === 'all' || job.category === selectedCategory;
+        return matchesSearch && matchesCategory;
+      });
+      return (
+        <div className="jobs-page">
+          <div className="jobs-header"><h1>Găsește jobul perfect</h1><p>Descoperă oportunități care ți se potrivesc</p></div>
+          <div className="search-section"><div className="search-bar"><span className="search-icon">🔍</span><input type="text" placeholder="Caută joburi..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} /></div></div>
+          <div className="categories-filter">
+            {categories.map(cat => (<button key={cat.id} className={`category-btn ${selectedCategory === cat.id ? 'active' : ''}`} onClick={() => setSelectedCategory(cat.id)} style={selectedCategory === cat.id ? { background: cat.color, borderColor: cat.color } : {}}><span>{cat.icon}</span>{cat.name}</button>))}
+          </div>
+          <div className="results-header"><span>{filteredJobs.length} joburi găsite</span></div>
+          <div className="jobs-grid">{filteredJobs.map(job => <JobCard key={job.id} job={job} onClick={() => user ? setCurrentPage('job-' + job.id) : setShowAuthModal(true)} />)}</div>
+          {filteredJobs.length === 0 && <div className="no-results"><span className="no-results-icon">🔍</span><h3>Niciun job găsit</h3><p>Încearcă să modifici filtrele</p></div>}
+        </div>
+      );
+    };
+
+    // Job Detail Page
+    const JobDetailPage = ({ jobId, user, setCurrentPage, setShowAuthModal }) => {
+      const { jobs, applyToJob, addNotification, showToast } = useApp();
+      const [message, setMessage] = useState('');
+      const [hasApplied, setHasApplied] = useState(false);
+      const [applying, setApplying] = useState(false);
+      const job = jobs.find(j => j.id === parseInt(jobId));
+      
+      useEffect(() => { if (job && user) setHasApplied(job.applicants.some(a => a.userId === user.id)); }, [job, user]);
+
+      const handleApply = async () => {
+        if (!user) { setShowAuthModal(true); return; }
+        setApplying(true);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        applyToJob(job.id, { userId: user.id, name: user.name, avatar: user.avatar, rating: user.rating, message, appliedAt: new Date() });
+        addNotification({ type: 'application', title: 'Aplicație trimisă!', message: `Ai aplicat la "${job.title}"`, jobId: job.id });
+        showToast('Aplicație trimisă cu succes!', 'success');
+        setHasApplied(true);
+        setApplying(false);
+      };
+
+      if (!job) return <div className="job-detail-page"><div className="loading-state"><span className="loader"></span></div></div>;
+      const category = categories.find(c => c.id === job.category) || categories[8];
+      return (
+        <div className="job-detail-page">
+          <button className="back-btn" onClick={() => setCurrentPage('jobs')}>← Înapoi</button>
+          <div className="job-detail-container">
+            <div className="job-detail-main">
+              <div className="job-detail-header">
+                {job.urgent && <div className="urgent-badge large">🔥 Urgent</div>}
+                <div className="category-badge large" style={{ background: category.color + '20', color: category.color }}><span>{category.icon}</span>{category.name}</div>
+                <h1>{job.title}</h1>
+                <div className="job-meta-row"><span>📍 {job.location}</span><span>⏱️ {job.duration}</span><span>📅 {formatTimeAgo(job.createdAt)}</span></div>
+              </div>
+              <div className="job-detail-section"><h3>Descriere</h3><p>{job.description}</p></div>
+              <div className="job-detail-section">
+                <h3>Detalii</h3>
+                <div className="details-grid">
+                  <div className="detail-item"><span className="detail-label">Durată</span><span className="detail-value">{job.duration}</span></div>
+                  <div className="detail-item"><span className="detail-label">Locație</span><span className="detail-value">{job.location}</span></div>
+                  <div className="detail-item"><span className="detail-label">Status</span><span className="detail-value status-open">Deschis</span></div>
+                  <div className="detail-item"><span className="detail-label">Aplicanți</span><span className="detail-value">{job.applicants.length}</span></div>
+                </div>
+              </div>
+            </div>
+            <div className="job-detail-sidebar">
+              <div className="price-card"><span className="price-label">Plată</span><span className="price-amount">{formatCurrency(job.price)}</span><span className="price-note">Plata garantată</span></div>
+              <div className="creator-card">
+                <h4>Postat de</h4>
+                <div className="creator-profile">
+                  <img src={job.createdBy.avatar} alt={job.createdBy.name} />
+                  <div className="creator-info"><span className="creator-name">{job.createdBy.name}</span><StarRating rating={job.createdBy.rating} /><span className="review-count">{job.createdBy.reviewCount} review-uri</span></div>
+                </div>
+              </div>
+              {user?.id !== job.createdBy.id && (
+                <div className="apply-section">
+                  {hasApplied ? <div className="already-applied">✓ Ai aplicat deja</div> : (
+                    <><textarea placeholder="Scrie un mesaj..." value={message} onChange={e => setMessage(e.target.value)} rows={3} /><button className="apply-btn" onClick={handleApply} disabled={applying}>{applying ? <span className="loader"></span> : 'Aplică acum'}</button></>
+                  )}
+                </div>
+              )}
+              <div className="safety-note"><span>🛡️</span><p>Plata este în escrow până la finalizare.</p></div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // Create Job (simplified for length)
+    const CreateJobPage = ({ user, setCurrentPage }) => {
+      const { createJob, addNotification, showToast } = useApp();
+      const [step, setStep] = useState(1);
+      const [loading, setLoading] = useState(false);
+      const [formData, setFormData] = useState({ title: '', category: '', description: '', price: '', duration: '', durationType: 'ore', location: '', isRemote: false, urgent: false });
+
+      const handleSubmit = async () => {
+        setLoading(true);
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        const newJob = { ...formData, price: parseInt(formData.price), duration: `${formData.duration} ${formData.durationType}`, location: formData.isRemote ? 'Remote' : formData.location, createdBy: { id: user.id, name: user.name, avatar: user.avatar, rating: user.rating, reviewCount: user.reviewCount }, createdAt: new Date(), applicants: [], status: 'open' };
+        createJob(newJob);
+        addNotification({ type: 'job_created', title: 'Job creat!', message: `"${newJob.title}" este live` });
+        showToast('Job publicat cu succes!', 'success');
+        setLoading(false);
+        setCurrentPage('dashboard');
+      };
+
+      return (
+        <div className="create-job-page">
+          <div className="create-job-container">
+            <div className="create-job-header"><h1>Creează un job</h1><p>Completează detaliile</p></div>
+            <div className="progress-bar">{[1, 2, 3].map(s => (<div key={s} className={`progress-step ${step >= s ? 'active' : ''}`}><div className="step-dot">{step > s ? '✓' : s}</div><span>{s === 1 ? 'Detalii' : s === 2 ? 'Plată' : 'Confirmare'}</span></div>))}</div>
+            {step === 1 && (
+              <div>
+                <div className="form-group"><label>Titlu *</label><input type="text" placeholder="ex: Mutare mobilă" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} /></div>
+                <div className="form-group"><label>Categorie *</label><div className="category-selector">{categories.slice(1).map(cat => (<button key={cat.id} type="button" className={`category-option ${formData.category === cat.id ? 'selected' : ''}`} onClick={() => setFormData({...formData, category: cat.id})}><span>{cat.icon}</span>{cat.name}</button>))}</div></div>
+                <div className="form-group"><label>Descriere *</label><textarea placeholder="Descrie jobul..." value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} rows={5} /></div>
+                <button className="btn-primary" onClick={() => setStep(2)} disabled={!formData.title || !formData.category || !formData.description}>Continuă</button>
+              </div>
+            )}
+            {step === 2 && (
+              <div>
+                <div className="form-row">
+                  <div className="form-group"><label>Preț (RON) *</label><input type="number" placeholder="300" value={formData.price} onChange={e => setFormData({...formData, price: e.target.value})} /></div>
+                  <div className="form-group"><label>Durată *</label><div className="duration-input"><input type="number" placeholder="4" value={formData.duration} onChange={e => setFormData({...formData, duration: e.target.value})} /><select value={formData.durationType} onChange={e => setFormData({...formData, durationType: e.target.value})}><option value="ore">Ore</option><option value="zile">Zile</option></select></div></div>
+                </div>
+                <div className="form-group"><label className="checkbox-label"><input type="checkbox" checked={formData.isRemote} onChange={e => setFormData({...formData, isRemote: e.target.checked})} />Remote</label></div>
+                {!formData.isRemote && <div className="form-group"><label>Locație *</label><input type="text" placeholder="București" value={formData.location} onChange={e => setFormData({...formData, location: e.target.value})} /></div>}
+                <div className="form-group"><label className="checkbox-label urgent"><input type="checkbox" checked={formData.urgent} onChange={e => setFormData({...formData, urgent: e.target.checked})} />🔥 Urgent</label></div>
+                <div className="form-actions"><button className="btn-secondary" onClick={() => setStep(1)}>← Înapoi</button><button className="btn-primary" onClick={() => setStep(3)} disabled={!formData.price || !formData.duration}>Continuă</button></div>
+              </div>
+            )}
+            {step === 3 && (
+              <div>
+                <div className="job-preview">
+                  <h3>Preview</h3>
+                  <div className="preview-card">
+                    {formData.urgent && <div className="urgent-badge">🔥 Urgent</div>}
+                    <div className="preview-category">{categories.find(c => c.id === formData.category)?.icon} {categories.find(c => c.id === formData.category)?.name}</div>
+                    <h4>{formData.title}</h4>
+                    <p>{formData.description}</p>
+                    <div className="preview-meta"><span>📍 {formData.isRemote ? 'Remote' : formData.location}</span><span>⏱️ {formData.duration} {formData.durationType}</span><span className="preview-price">{formatCurrency(parseInt(formData.price))}</span></div>
+                  </div>
+                  <div className="fee-breakdown">
+                    <div className="fee-row"><span>Plată lucrător</span><span>{formatCurrency(parseInt(formData.price))}</span></div>
+                    <div className="fee-row"><span>Comision (3%)</span><span>{formatCurrency(Math.max(parseInt(formData.price) * 0.03, 5))}</span></div>
+                    <div className="fee-row total"><span>Total</span><span>{formatCurrency(parseInt(formData.price) + Math.max(parseInt(formData.price) * 0.03, 5))}</span></div>
+                  </div>
+                </div>
+                <div className="form-actions"><button className="btn-secondary" onClick={() => setStep(2)}>← Înapoi</button><button className="btn-primary" onClick={handleSubmit} disabled={loading}>{loading ? <span className="loader"></span> : 'Publică'}</button></div>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    };
+
+    // Dashboard
+    const DashboardPage = ({ user, setUser, setCurrentPage }) => {
+      const { jobs, notifications } = useApp();
+      const [activeTab, setActiveTab] = useState('overview');
+      const [showWithdraw, setShowWithdraw] = useState(false);
+      const myJobs = jobs.filter(j => j.createdBy.id === user.id);
+      const myApplications = jobs.filter(j => j.applicants.some(a => a.userId === user.id));
+      const transactions = [
+        { id: 1, type: 'income', title: 'Job: Mutare mobilă', amount: 300, date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000) },
+        { id: 2, type: 'income', title: 'Job: Curățenie', amount: 250, date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000) },
+        { id: 3, type: 'income', title: 'Job: IT Support', amount: 500, date: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000) }
+      ];
+
+      const handleWithdraw = (amount) => {
+        setUser(prev => ({ ...prev, balance: prev.balance - amount }));
+      };
+
+      return (
+        <div className="dashboard-page">
+          <div className="dashboard-header">
+            <div className="welcome-section"><img src={user.avatar} alt={user.name} className="dashboard-avatar" /><div><h1>Bună, {user.name.split(' ')[0]}! 👋</h1><p>Iată activitatea ta</p></div></div>
+            {user.isPremium && <div className="premium-badge">⭐ Premium</div>}
+          </div>
+          <div className="stats-grid">
+            <div className="stat-card"><div className="stat-icon">💰</div><div className="stat-content"><span className="stat-value">{formatCurrency(user.balance)}</span><span className="stat-label">Sold disponibil</span></div></div>
+            <div className="stat-card"><div className="stat-icon">✅</div><div className="stat-content"><span className="stat-value">{user.completedJobs}</span><span className="stat-label">Joburi completate</span></div></div>
+            <div className="stat-card"><div className="stat-icon">📝</div><div className="stat-content"><span className="stat-value">{myJobs.length}</span><span className="stat-label">Joburi create</span></div></div>
+            <div className="stat-card"><div className="stat-icon">⭐</div><div className="stat-content"><span className="stat-value">{user.points}</span><span className="stat-label">Puncte</span></div></div>
+          </div>
+          <div className="dashboard-tabs">
+            {['overview', 'my-jobs', 'applications', 'earnings'].map(tab => (<button key={tab} className={activeTab === tab ? 'active' : ''} onClick={() => setActiveTab(tab)}>{tab === 'overview' ? '📊 General' : tab === 'my-jobs' ? '💼 Joburile mele' : tab === 'applications' ? '📨 Aplicații' : '💸 Câștiguri'}</button>))}
+          </div>
+          <div className="dashboard-content">
+            {activeTab === 'overview' && (
+              <div className="overview-grid">
+                <div className="overview-section">
+                  <h3>Activitate recentă</h3>
+                  <div className="activity-list">
+                    {notifications.slice(0, 5).map((n, i) => (<div key={i} className="activity-item"><span className="activity-icon">{n.type === 'application' ? '📨' : '✅'}</span><div className="activity-content"><span className="activity-title">{n.title}</span><span className="activity-time">{formatTimeAgo(n.createdAt)}</span></div></div>))}
+                    {notifications.length === 0 && <p>Nicio activitate</p>}
+                  </div>
+                </div>
+                <div className="overview-section">
+                  <h3>Rating</h3>
+                  <div className="rating-overview"><div className="big-rating"><span className="rating-number">{user.rating}</span><StarRating rating={user.rating} size={24} showNumber={false} /><span className="review-count">{user.reviewCount} review-uri</span></div></div>
+                </div>
+              </div>
+            )}
+            {activeTab === 'my-jobs' && (
+              <div className="my-jobs-section">
+                <div className="section-header"><h3>Joburile tale ({myJobs.length})</h3><button className="btn-primary small" onClick={() => setCurrentPage('create')}>+ Creează</button></div>
+                {myJobs.length > 0 ? (
+                  <div className="jobs-list">{myJobs.map(job => (<div key={job.id} className="job-list-item"><div className="job-list-main"><h4>{job.title}</h4><div className="job-list-meta"><span>{formatCurrency(job.price)}</span><span>•</span><span>{job.applicants.length} aplicanți</span><span className={`status-badge ${job.status}`}>{job.status === 'open' ? 'Deschis' : 'Închis'}</span></div></div><button className="btn-secondary small" onClick={() => setCurrentPage('job-' + job.id)}>Vezi</button></div>))}</div>
+                ) : (<div className="empty-state"><span>📝</span><h4>Nu ai joburi</h4><button className="btn-primary" onClick={() => setCurrentPage('create')}>Creează primul job</button></div>)}
+              </div>
+            )}
+            {activeTab === 'applications' && (
+              <div className="applications-section">
+                <h3>Aplicațiile tale ({myApplications.length})</h3>
+                {myApplications.length > 0 ? (
+                  <div className="jobs-list">{myApplications.map(job => (<div key={job.id} className="job-list-item"><div className="job-list-main"><h4>{job.title}</h4><div className="job-list-meta"><span>{formatCurrency(job.price)}</span><span>•</span><span>{job.location}</span><span className="status-badge pending">În așteptare</span></div></div><button className="btn-secondary small" onClick={() => setCurrentPage('job-' + job.id)}>Vezi</button></div>))}</div>
+                ) : (<div className="empty-state"><span>📨</span><h4>Nu ai aplicații</h4><button className="btn-primary" onClick={() => setCurrentPage('jobs')}>Explorează</button></div>)}
+              </div>
+            )}
+            {activeTab === 'earnings' && (
+              <div className="earnings-section">
+                <div className="earnings-overview">
+                  <div className="earnings-card"><h4>Sold disponibil</h4><span className="earnings-amount">{formatCurrency(user.balance)}</span><button className="btn-primary" onClick={() => setShowWithdraw(true)}>Retrage</button></div>
+                  <div className="earnings-history">
+                    <h4>Istoric tranzacții</h4>
+                    <div className="transaction-list">
+                      {transactions.map(t => (<div key={t.id} className="transaction-item"><div className={`transaction-icon ${t.type}`}>{t.type === 'income' ? '📥' : '📤'}</div><div className="transaction-details"><span className="transaction-title">{t.title}</span><span className="transaction-date">{formatTimeAgo(t.date)}</span></div><span className={`transaction-amount ${t.type}`}>+{formatCurrency(t.amount)}</span></div>))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+          {showWithdraw && <WithdrawModal isOpen={showWithdraw} onClose={() => setShowWithdraw(false)} balance={user.balance} onWithdraw={handleWithdraw} />}
+        </div>
+      );
+    };
+
+    // Chat Page
+    const ChatPage = ({ user }) => {
+      const [selectedChat, setSelectedChat] = useState(0);
+      const [message, setMessage] = useState('');
+      const [chats] = useState([
+        { id: 1, user: { name: 'Maria Ionescu', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Maria' }, messages: [{ text: 'Bună! Am văzut că ai aplicat la jobul meu.', sent: false, time: '10:30' }, { text: 'Da, sunt foarte interesat!', sent: true, time: '10:32' }, { text: 'Super! Când ai fi disponibil?', sent: false, time: '10:35' }], lastMessage: 'Super! Când ai fi disponibil?', time: '10:35', unread: 1 },
+        { id: 2, user: { name: 'Andrei Popa', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Andrei' }, messages: [{ text: 'Mulțumesc pentru job!', sent: true, time: 'Ieri' }], lastMessage: 'Mulțumesc pentru job!', time: 'Ieri', unread: 0 }
+      ]);
+      const [chatMessages, setChatMessages] = useState(chats[0].messages);
+
+      const sendMessage = () => {
+        if (!message.trim()) return;
+        setChatMessages([...chatMessages, { text: message, sent: true, time: 'Acum' }]);
+        setMessage('');
+      };
+
+      return (
+        <div className="chat-page">
+          <div className="chat-container">
+            <div className="chat-sidebar">
+              <h3>💬 Mesaje</h3>
+              <div className="chat-list">
+                {chats.map((chat, i) => (
+                  <div key={chat.id} className={`chat-item ${selectedChat === i ? 'active' : ''}`} onClick={() => { setSelectedChat(i); setChatMessages(chat.messages); }}>
+                    <img src={chat.user.avatar} alt={chat.user.name} />
+                    <div className="chat-item-info"><div className="chat-item-name">{chat.user.name}</div><div className="chat-item-preview">{chat.lastMessage}</div></div>
+                    <div><div className="chat-item-time">{chat.time}</div>{chat.unread > 0 && <div className="chat-item-badge">{chat.unread}</div>}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="chat-main">
+              <div className="chat-header">
+                <img src={chats[selectedChat].user.avatar} alt={chats[selectedChat].user.name} />
+                <div className="chat-header-info"><h4>{chats[selectedChat].user.name}</h4><span>● Online</span></div>
+              </div>
+              <div className="chat-messages">
+                {chatMessages.map((msg, i) => (<div key={i} className={`message ${msg.sent ? 'sent' : 'received'}`}>{msg.text}<div className="message-time">{msg.time}</div></div>))}
+              </div>
+              <div className="chat-input">
+                <input type="text" placeholder="Scrie un mesaj..." value={message} onChange={e => setMessage(e.target.value)} onKeyPress={e => e.key === 'Enter' && sendMessage()} />
+                <button onClick={sendMessage}>Trimite</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // Profile Page
+    const ProfilePage = ({ user, setUser, setCurrentPage }) => (
+      <div className="profile-page">
+        <div className="profile-container">
+          <div className="profile-header">
+            <div className="profile-avatar-section"><img src={user.avatar} alt={user.name} className="profile-avatar-large" /></div>
+            <div className="profile-info">
+              <h1>{user.name}</h1>
+              <div className="profile-badges">{user.isPremium && <span className="badge premium">⭐ Premium</span>}<span className="badge verified">✓ Verificat</span></div>
+              <div className="profile-rating"><StarRating rating={user.rating} size={20} /><span>({user.reviewCount} review-uri)</span></div>
+            </div>
+            <div className="profile-actions"><button className="btn-secondary">✏️ Editează</button></div>
+          </div>
+          <div className="profile-stats">
+            <div className="profile-stat"><span className="stat-value">{user.completedJobs}</span><span className="stat-label">Completate</span></div>
+            <div className="profile-stat"><span className="stat-value">{user.createdJobs}</span><span className="stat-label">Create</span></div>
+            <div className="profile-stat"><span className="stat-value">{user.points}</span><span className="stat-label">Puncte</span></div>
+            <div className="profile-stat"><span className="stat-value">{Math.floor((new Date() - user.joinedAt) / (1000 * 60 * 60 * 24))}</span><span className="stat-label">Zile</span></div>
+          </div>
+          <div className="profile-sections">
+            <div className="profile-section">
+              <h3>Informații</h3>
+              <div className="info-grid">
+                <div className="info-item"><span className="info-label">Email</span><span className="info-value">{user.email}</span></div>
+                <div className="info-item"><span className="info-label">Telefon</span><span className="info-value">{user.phone}</span></div>
+              </div>
+            </div>
+          </div>
+          <div className="profile-actions-bottom"><button className="btn-danger" onClick={() => { setUser(null); setCurrentPage('home'); }}>Deconectare</button></div>
+        </div>
+      </div>
+    );
+
+    // Notifications Page
+    const NotificationsPage = ({ setCurrentPage }) => {
+      const { notifications, markNotificationRead } = useApp();
+      return (
+        <div className="notifications-page">
+          <div className="notifications-header"><h1>🔔 Notificări</h1></div>
+          <div className="notifications-list">
+            {notifications.length > 0 ? notifications.map(n => (
+              <div key={n.id} className={`notification-item ${n.read ? 'read' : ''}`} onClick={() => { markNotificationRead(n.id); if (n.jobId) setCurrentPage('job-' + n.jobId); }}>
+                <div className="notification-icon">{n.type === 'application' ? '📨' : n.type === 'job_created' ? '✅' : '🔔'}</div>
+                <div className="notification-content"><h4>{n.title}</h4><p>{n.message}</p><span className="notification-time">{formatTimeAgo(n.createdAt)}</span></div>
+                {!n.read && <div className="unread-dot"></div>}
+              </div>
+            )) : (<div className="empty-state"><span>🔔</span><h4>Nicio notificare</h4></div>)}
+          </div>
+        </div>
+      );
+    };
+
+    // Footer
+    const Footer = () => (
+      <footer className="footer">
+        <div className="footer-container">
+          <div className="footer-main">
+            <div className="footer-brand"><div className="logo"><div className="logo-icon"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="url(#lf)" /><path d="M12 20L18 26L28 14" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><defs><linearGradient id="lf" x1="0" y1="0" x2="40" y2="40"><stop stopColor="#6366f1"/><stop offset="1" stopColor="#8b5cf6"/></linearGradient></defs></svg></div><span className="logo-text">WorkforMe</span></div><p>Aplicația care îți suplimentează venitul!</p></div>
+            <div className="footer-links">
+              <div className="footer-column"><h4>Platformă</h4><a href="#">Cum funcționează</a><a href="#">Joburi</a><a href="#">Creează job</a></div>
+              <div className="footer-column"><h4>Companie</h4><a href="#">Despre noi</a><a href="#">Blog</a><a href="#">Contact</a></div>
+              <div className="footer-column"><h4>Legal</h4><a href="#">Termeni</a><a href="#">Confidențialitate</a><a href="#">GDPR</a></div>
+            </div>
+          </div>
+          <div className="footer-bottom"><p>© 2024 WorkforMe</p><div className="social-links"><a href="#">📘</a><a href="#">📷</a><a href="#">💼</a></div></div>
+        </div>
+      </footer>
+    );
+
+    // Main App
+    const App = () => {
+      const [currentPage, setCurrentPage] = useState('home');
+      const [user, setUser] = useState(null);
+      const [showAuthModal, setShowAuthModal] = useState(false);
+      const [jobs, setJobs] = useState(initialJobs);
+      const [notifications, setNotifications] = useState([]);
+      const [toast, setToast] = useState(null);
+
+      const createJob = (newJob) => setJobs(prev => [{ ...newJob, id: Date.now() }, ...prev]);
+      const applyToJob = (jobId, applicant) => setJobs(prev => prev.map(job => job.id === jobId ? { ...job, applicants: [...job.applicants, applicant] } : job));
+      const addNotification = (notif) => setNotifications(prev => [{ ...notif, id: Date.now(), read: false, createdAt: new Date() }, ...prev]);
+      const markNotificationRead = (id) => setNotifications(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
+      const showToast = (message, type) => setToast({ message, type });
+
+      const renderPage = () => {
+        if (currentPage.startsWith('job-')) return <JobDetailPage jobId={currentPage.replace('job-', '')} user={user} setCurrentPage={setCurrentPage} setShowAuthModal={setShowAuthModal} />;
+        switch (currentPage) {
+          case 'jobs': return <JobsPage setCurrentPage={setCurrentPage} user={user} setShowAuthModal={setShowAuthModal} />;
+          case 'create': return user ? <CreateJobPage user={user} setCurrentPage={setCurrentPage} /> : <HomePage setCurrentPage={setCurrentPage} setShowAuthModal={setShowAuthModal} user={user} />;
+          case 'dashboard': return user ? <DashboardPage user={user} setUser={setUser} setCurrentPage={setCurrentPage} /> : <HomePage setCurrentPage={setCurrentPage} setShowAuthModal={setShowAuthModal} user={user} />;
+          case 'chat': return user ? <ChatPage user={user} /> : <HomePage setCurrentPage={setCurrentPage} setShowAuthModal={setShowAuthModal} user={user} />;
+          case 'profile': return user ? <ProfilePage user={user} setUser={setUser} setCurrentPage={setCurrentPage} /> : <HomePage setCurrentPage={setCurrentPage} setShowAuthModal={setShowAuthModal} user={user} />;
+          case 'notifications': return user ? <NotificationsPage setCurrentPage={setCurrentPage} /> : <HomePage setCurrentPage={setCurrentPage} setShowAuthModal={setShowAuthModal} user={user} />;
+          default: return <HomePage setCurrentPage={setCurrentPage} setShowAuthModal={setShowAuthModal} user={user} />;
+        }
+      };
+
+      return (
+        <AppContext.Provider value={{ jobs, notifications, createJob, applyToJob, addNotification, markNotificationRead, showToast }}>
+          <div className="app">
+            <Navigation currentPage={currentPage} setCurrentPage={setCurrentPage} user={user} setShowAuthModal={setShowAuthModal} />
+            <main className="main-content">{renderPage()}</main>
+            <Footer />
+            {showAuthModal && <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} onAuth={setUser} />}
+            {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
+          </div>
+        </AppContext.Provider>
+      );
+    };
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('SW registered:', reg.scope))
+          .catch(err => console.log('SW registration failed:', err));
+      });
+    }
+
+    // Install prompt handling
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      // Show install button in UI if needed
+      console.log('App can be installed');
+    });
+  </script>
+</body>
+</html>

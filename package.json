@@ -1,0 +1,40 @@
+{
+  "name": "workforme",
+  "version": "1.0.0",
+  "description": "WorkforMe - Aplicația care îți suplimentează venitul! Platformă gig economy pentru România.",
+  "main": "workforme.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . -l 3000",
+    "build": "echo 'Static app - no build needed'",
+    "deploy:netlify": "netlify deploy --prod --dir=.",
+    "deploy:vercel": "vercel --prod"
+  },
+  "keywords": [
+    "gig-economy",
+    "romania",
+    "jobs",
+    "marketplace",
+    "freelance",
+    "pwa"
+  ],
+  "author": "WorkforMe Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/workforme/workforme-app"
+  },
+  "homepage": "https://workforme.ro",
+  "dependencies": {},
+  "devDependencies": {
+    "serve": "^14.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
